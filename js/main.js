@@ -11,7 +11,8 @@ const Main = {
   },
   init() {
     UI.curTab = 'inv';
-    $('#btn-new').onclick = () => { if (Save.meta('auto') && !confirm('Start a new game? Your autosave will be overwritten (numbered save slots are kept).')) return; Main.newGame(); };
+    $('#btn-new').onclick = () => { if (!Save.meta('auto')) return Main.newGame();
+      UI.modal('<h2>Start a new game?</h2><p>Your autosave will be overwritten. Numbered save slots are kept.</p><div class="row"><button onclick="Main.newGame()">Start new game</button><button onclick="UI.closeModal()">Cancel</button></div>'); };
     const cont = $('#btn-continue');
     if (!Save.meta('auto')) cont.disabled = true;
     cont.onclick = () => UI.doLoad('auto');
