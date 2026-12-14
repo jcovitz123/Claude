@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiers Rd</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="title-screen" class="overlay">
+  <div class="title-card">
+    <h1>SPIERS RD</h1>
+    <p class="tagline">A Halcyon Living Community &middot; Calder Falls</p>
+    <p class="blurb">You wake up on a stranger's floor. The houses are tidy. The lawns are mowed. Nobody is home.</p>
+    <div class="title-buttons">
+      <button id="btn-new">New Game</button>
+      <button id="btn-continue">Continue</button>
+    </div>
+    <p class="small">Type commands or click things. Type <b>help</b> any time.</p>
+  </div>
+</div>
+
+<div id="game">
+  <header id="topbar">
+    <div id="clock">Day 1 &middot; 1:12 PM</div>
+    <div id="stats"></div>
+    <div id="top-actions">
+      <button id="btn-hint" title="Get a hint">Hint</button>
+      <button id="btn-save" title="Save game">Save</button>
+      <button id="btn-load" title="Load game">Load</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="left">
+      <div id="log" aria-live="polite"></div>
+      <div id="scene">
+        <div id="scene-things"></div>
+        <div id="scene-exits"></div>
+        <div id="verb-menu" class="hidden"></div>
+      </div>
+      <form id="cmd-form" autocomplete="off">
+        <span class="prompt">&gt;</span>
+        <input id="cmd" type="text" placeholder="What do you do?" autocapitalize="off" spellcheck="false">
+      </form>
+    </section>
+
+    <aside id="right">
+      <nav id="tabs">
+        <button data-tab="inv" class="active">Pack</button>
+        <button data-tab="map">Map</button>
+        <button data-tab="board">Clues <span id="clue-count"></span></button>
+        <button data-tab="journal">Journal</button>
+      </nav>
+      <div id="tab-inv" class="tab active"></div>
+      <div id="tab-map" class="tab"></div>
+      <div id="tab-board" class="tab"></div>
+      <div id="tab-journal" class="tab"></div>
+    </aside>
+  </main>
+</div>
+
+<div id="modal" class="overlay hidden"><div class="modal-card" id="modal-card"></div></div>
+
+<script src="js/core.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/panels.js"></script>
+<!-- SPOILERS BELOW: story files. Don't open the story/ folder if you want to play fresh. -->
+<script src="story/clues.js"></script>
+<script src="story/street.js"></script>
+<script src="story/houses-a.js"></script>
+<script src="story/houses-b.js"></script>
+<script src="story/houses-c.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
