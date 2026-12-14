@@ -56,14 +56,15 @@ W.room({ id: 'st_1', name: 'Spiers Rd — Nos. 1 & 2', outdoor: true, sees: ['h1
     east: { to: 'h2_living', label: 'No. 2 — Okafor house (door open)', aliases: ['2', 'no 2', 'okafor', 'blue house', 'open door'] } } });
 
 W.room({ id: 'st_3', name: 'Spiers Rd — Nos. 3 & 4', outdoor: true, sees: ['h3', 'h4', 'h5', 'h6'],
-  desc: 'To the west, <b>No. 3</b>: a tidy brick-fronted ranch with a front <b>garden bed</b> full of mums and river rocks, and a radio antenna on the roof. To the east, <b>No. 4</b>: a family house with a big front <b>picture window</b>, a chalk hopscotch grid on the driveway and a dog\'s chewed tennis ball on the step. North and south, the street.',
+  desc: 'To the west, <b>No. 3</b>: a tidy brick-fronted ranch with a front <b>garden bed</b> full of mums and river rocks, and a radio antenna on the roof. To the east, <b>No. 4</b>: a family house with a big front <b>picture window</b>, a chalk hopscotch grid on the driveway and a dog\'s chewed tennis ball on the step. A side gate leads round to No. 4\'s backyard. North and south, the street.',
   night: 'The antenna on No. 3 is a black spike against the sky. Something has scuffed through the hopscotch chalk.',
   exits: { north: 'st_1', south: 'st_5',
     west: { to: 'h3_hall', label: 'No. 3 — Brandt house', aliases: ['3', 'no 3', 'brandt', 'ranch'], cond: G => !G.ts('door_3').locked, locked: 'The Brandts\' front door is locked.' },
     east: { to: 'h4_living', label: 'No. 4 — Delgado house', aliases: ['4', 'no 4', 'delgado'], cond: G => !G.ts('door_4').locked, locked: 'The Delgados\' front door is locked.' },
+    back: { to: 'yard4', label: 'Side gate to No. 4\'s backyard', aliases: ['around back', 'round back', 'back way', 'behind', 'backyard', 'back yard', 'side gate', 'gate', 'back delgado', 'back delgados', 'back delgado house', 'back delgados house', 'back no 4', 'back 4', 'delgado backyard'] },
     window: { to: 'h4_living', label: 'Climb through No. 4\'s broken window', aliases: ['broken window', 'through window'], hidden: G => !G.flag('win_4') } } });
-St.door('door_3', 'the Brandts\' front door', 'st_3', 'key_3', 'A heavy oak door with a brass knocker shaped like a fox. A doormat says GO AWAY (politely). Locked.', { chip: 'No. 3 door' });
-St.door('door_4', 'the Delgados\' front door', 'st_3', 'key_4', 'A red front door with a wreath of fake autumn leaves. A sticker on the glass: "Our dog is a good boy. Biscuit lives here!" Locked.', { chip: 'No. 4 door' });
+St.door('door_3', 'the Brandts\' front door', 'st_3', 'key_3', 'A heavy oak door with a brass knocker shaped like a fox. A doormat says GO AWAY (politely). Locked.', { chip: 'No. 3 door', into: 'h3_hall' });
+St.door('door_4', 'the Delgados\' front door', 'st_3', 'key_4', 'A red front door with a wreath of fake autumn leaves. A sticker on the glass: "Our dog is a good boy. Biscuit lives here!" Locked.', { chip: 'No. 4 door', into: 'h4_living' });
 W.thing({ id: 'garden', name: 'the garden bed', aliases: ['garden', 'garden bed', 'flower bed', 'mums', 'rocks', 'river rocks', 'flowers'], loc: 'st_3', container: true, searchTime: 6,
   desc: 'Yellow and rust-coloured mums, carefully deadheaded, and a scatter of smooth river rocks. Someone here loved this garden. A border of old bricks edges it.',
   searchText: 'You crouch and sift through the rocks. Cool, smooth, real… and one that\'s too light, with a seam around its belly. A fake rock. Of course.' });
@@ -82,26 +83,30 @@ W.room({ id: 'st_5', name: 'Spiers Rd — Nos. 5 & 6', outdoor: true, sees: ['h5
   night: 'Moonlight hits the foil windows of No. 6 and they shine like blind eyes.',
   listen: 'The flag rope pings against the pole at No. 5. From No. 6, nothing at all. A cat, maybe? No, probably nothing.',
   exits: { north: 'st_3', south: 'st_7',
-    west: { to: 'h5_garage', label: 'No. 5 — Whitfield garage', aliases: ['5', 'no 5', 'whitfield', 'garage'], cond: G => G.flag('h5_open'), locked: 'The garage door is shut. There\'s a keypad beside it. The front door has a smart lock with no keyhole at all.' },
-    east: { to: 'st_5', label: 'No. 6 — Pell cottage (front)', aliases: ['6', 'no 6', 'pell', 'cottage'], cond: () => false, locked: 'You try the front door of No. 6. It opens half an inch and hits something heavy: furniture shoved against it from inside. Through the gap you see tin foil. Mrs. Pell barricaded herself in. There might be another way in round the back.' } } });
+    west: { to: 'h5_garage', label: 'No. 5 — Whitfield garage', aliases: ['5', 'no 5', 'whitfield', 'garage', 'in', 'inside', 'garage door'], cond: G => G.flag('h5_open'), locked: 'The garage door is shut. There\'s a keypad beside it. The front door has a smart lock with no keyhole at all.' },
+    east: { to: 'st_5', label: 'No. 6 — Pell cottage (front)', aliases: ['6', 'no 6', 'pell', 'cottage'], cond: () => false, locked: 'You try the front door of No. 6. It opens half an inch and hits something heavy: furniture shoved against it from inside. Through the gap you see tin foil. Mrs. Pell barricaded herself in. You could try round the back: <i>go around back</i>.' },
+    back: { to: 'yard6', label: 'Round the back of No. 6', time: 6, aliases: ['around back', 'round back', 'back way', 'behind', 'backyard', 'back yard', 'back pell', 'back pells', 'back pell house', 'back pells house', 'back no 6', 'back 6', 'pell backyard', 'pells backyard', 'back cottage', 'back of cottage'],
+      onGo: G => { G.dim('No gap in the hedge. You walk down to the cul-de-sac and follow the gravel path behind the back fences to Mrs. Pell\'s gate.'); } } } });
 W.thing({ id: 'keypad', name: 'the garage keypad', aliases: ['keypad', 'pad', 'code', 'garage', 'garage door', 'buttons'], loc: 'st_5', verbs: ['use'], chip: 'garage keypad',
-  desc: G => G.flag('h5_open') ? 'The garage door stands open.' : 'A weatherproof keypad with a little glowing screen: <b>ENTER 4-DIGIT CODE</b>. The 1, 0 and 3 keys look slightly more worn than the others.',
-  on: { use(G) { if (G.flag('h5_open')) return G.dim('It\'s already open.'); G.say('The screen waits: <b>ENTER 4-DIGIT CODE</b>. <i>(Type e.g. <b>enter 1234</b>.)</i>'); } } });
+  desc: G => G.flag('h5_open') ? 'The garage door stands open. You can walk right in (west).' : 'A weatherproof keypad with a little glowing screen: <b>ENTER 4-DIGIT CODE</b>. The 1, 0 and 3 keys look slightly more worn than the others.',
+  on: { open(G) { if (G.flag('h5_open')) { G.pass(1); return A.enter('h5_garage'); } G.say('The garage door is shut. The keypad wants a 4-digit code.'); },
+    use(G) { if (G.flag('h5_open')) { G.pass(1); return A.enter('h5_garage'); } G.say('The screen waits: <b>ENTER 4-DIGIT CODE</b>. <i>(Type e.g. <b>enter 1234</b>.)</i>'); } } });
 W.thing({ id: 'pell_front', name: 'No. 6\'s foil windows', aliases: ['foil', 'tin foil', 'foil windows', 'cottage', 'hedge', 'no 6'], loc: 'st_5', chip: 'No. 6 foil windows',
   desc: 'Every window of No. 6 is lined with kitchen foil, shiny side out, taped at the edges. On the front door, a laminated sign in shaky capitals: <b>NO HALCYON. NO SALESMEN. NO CAROL.</b>' });
 W.thing({ id: 'w_front', name: 'the Whitfields\' smart lock', aliases: ['front door', 'smart lock', 'whitfield door'], loc: 'st_5', chip: 'No. 5 front door',
   desc: 'A sleek black door with a Halcyon smart lock: no keyhole, just a dead little camera lens. Forget the front. Try the garage.', noBreak: 'This door could stop a truck.' });
 
 W.room({ id: 'st_7', name: 'Spiers Rd — Nos. 7 & 8', outdoor: true, sees: ['h7', 'h8'],
-  desc: 'To the west, <b>No. 7</b>, a grey craftsman with a FOR SALE sign on the lawn and a realtor\'s <b>lockbox</b> on the door handle. A green <b>Subaru</b> sits in its driveway. To the east, <b>No. 8</b>: deflated balloons tied to the mailbox and a sagging banner. Its front door is <b>wide open</b>. South, the road ends in a cul-de-sac.',
+  desc: 'To the west, <b>No. 7</b>, a grey craftsman with a FOR SALE sign on the lawn and a realtor\'s <b>lockbox</b> on the door handle. A green <b>Subaru</b> sits in its driveway. To the east, <b>No. 8</b>: deflated balloons tied to the mailbox and a sagging banner. Its front door is <b>wide open</b>, and a side gate leads round the back. South, the road ends in a cul-de-sac.',
   night: 'The balloons at No. 8 bob in a breeze you can\'t feel. The open doorway breathes cold air.',
   exits: { north: 'st_5', south: 'cul',
     west: { to: 'h7_living', label: 'No. 7 — Nakamura house', aliases: ['7', 'no 7', 'nakamura', 'craftsman'], cond: G => G.flag('door7_open'), locked: 'Locked. The realtor\'s lockbox hangs on the handle.' },
-    east: { to: 'h8_living', label: 'No. 8 — Hargrove house (door open)', aliases: ['8', 'no 8', 'hargrove', 'party house'] } } });
+    east: { to: 'h8_living', label: 'No. 8 — Hargrove house (door open)', aliases: ['8', 'no 8', 'hargrove', 'party house'] },
+    back: { to: 'yard8', label: 'Side gate to No. 8\'s backyard', aliases: ['around back', 'round back', 'back way', 'behind', 'backyard', 'back yard', 'side gate', 'gate', 'back hargrove', 'back hargroves', 'back hargrove house', 'back hargroves house', 'back no 8', 'back 8', 'hargrove backyard'] } } });
 W.thing({ id: 'lockbox', name: 'the realtor lockbox', aliases: ['lockbox', 'lock box', 'realtor box', 'box', 'door'], loc: 'st_7', chip: 'No. 7 lockbox', verbs: ['open'],
   desc: G => G.flag('door7_open') ? 'The lockbox hangs open and empty. The door of No. 7 is unlocked.' : 'A grey realtor\'s lockbox clamped to the door handle. It holds the house key for showings. It needs its own small key.',
   on: { open(G) { if (G.flag('door7_open')) return G.dim('Already open.'); if (!G.has('key_7')) return G.say('It needs a key. Realtors keep those at the office.'); W.things.lockbox.on.use_key_7(G); },
-    use_key_7(G) { if (G.flag('door7_open')) return G.dim('Already open.'); G.set('door7_open'); G.pass(1); G.say('The little key fits. The lockbox drops open; inside is the house key. You unlock the door of No. 7.', 'good'); } } });
+    use_key_7(G) { if (G.flag('door7_open')) return G.dim('Already open.'); G.set('door7_open'); G.pass(1); G.say('The little key fits. The lockbox drops open; inside is the house key. You unlock the door of No. 7.', 'good'); A.spent('key_7'); } } });
 W.thing({ id: 'subaru', name: 'the green Subaru', aliases: ['subaru', 'car', 'green car', 'outback'], loc: 'st_7', verbs: ['open'],
   desc: G => G.flag('in_car') ? 'The engine purrs. Type <b>drive out</b> to smash through the barrier and leave Spiers Rd behind, or <b>get out</b>.' : 'A green Subaru Outback with a roof box and a TRUE NORTH ELEMENTARY bumper sticker. The back seats are folded down and packed with moving boxes and a booster seat. Locked. Someone was ready to leave.',
   on: { open(G) { G.say(G.has('car_keys') ? 'Use the car keys on it.' : 'Locked. The keys must be in the house.'); },

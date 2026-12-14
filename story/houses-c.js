@@ -82,7 +82,7 @@ W.thing({ id: 'photo8', name: 'a party Polaroid', aliases: ['polaroid', 'photo',
 W.room({ id: 'yard8', name: 'Hargrove Backyard', outdoor: true, house: 'h8',
   desc: 'A hot tub with its cover off, filmed with leaves. String lights. A deck with the shattered <b>slider</b> gaping into the house. A trail of trampled grass runs from the back gate straight to the slider: the sleepers came this way. The gate opens onto the back fence path.',
   night: 'The hot tub bubbles quietly, still running. Steam curls off it. The broken slider is a black mouth.',
-  exits: { out: { to: 'backpath', label: 'Back fence path', aliases: ['path', 'gate', 'back path'] }, in: { to: 'h8_living', label: 'Through the slider into the house', aliases: ['slider', 'house', 'inside'] } } });
+  exits: { out: { to: 'backpath', label: 'Back fence path', aliases: ['path', 'back path', 'back fence'] }, street: { to: 'st_7', label: 'Side gate to Spiers Rd', aliases: ['street', 'front', 'side gate', 'road', 'spiers rd'] }, in: { to: 'h8_living', label: 'Through the slider into the house', aliases: ['slider', 'house', 'inside'] } } });
 W.thing({ id: 'slider', name: 'the shattered slider', aliases: ['slider', 'glass', 'door', 'broken glass', 'sliding door'], loc: 'yard8',
   desc: 'A sliding glass door, smashed from outside. Something walked straight into it without stopping, and kept walking. There\'s no blood. Just grey mud on the frame at the height of a hand, as if it was pushed, slowly, until it broke.' });
 W.thing({ id: 'hottub', name: 'the hot tub', aliases: ['hot tub', 'tub', 'jacuzzi', 'spa'], loc: 'yard8',

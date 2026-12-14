@@ -2,7 +2,7 @@
 'use strict';
 
 // ===================== No. 1 — THE MODEL HOME =====================
-W.house({ id: 'h1', num: 1, family: 'Model Home', street: 'st_1', done: G => G.hasClue('c_calibration') && G.has('key_7') });
+W.house({ id: 'h1', num: 1, family: 'Model Home', street: 'st_1', done: G => G.hasClue('c_calibration') && (G.has('key_7') || G.flag('door7_open')) });
 
 W.room({ id: 'h1_show', name: 'Model Home — Showroom', house: 'h1',
   desc: 'A living room staged to sell a life: a white sofa nobody has ever sat on, a fake fireplace with LED flames, a coffee table with a fan of brochures, and a huge framed <b>photo</b> of a laughing family. The <b>rug</b> where you woke up has a dark smudge on it. The front door (east) opens onto the street. A doorway north reads SALES OFFICE. The kitchen is west. Stairs go up.',
@@ -132,7 +132,7 @@ W.thing({ id: 'earplugs', name: 'orange foam earplugs', aliases: ['earplugs', 'e
   desc: G => G.flag('earplugs') ? 'You\'re wearing them. The world is muffled and the pressure in your teeth is a little duller.' : 'Orange foam earplugs, still in their wrapper. "If I\'m right about the sound, maybe the foam helps."',
   on: { use(G) { if (G.flag('earplugs')) return G.dim('You\'re already wearing them.'); G.set('earplugs'); G.say('You roll the foam tight and push the earplugs in. The world goes soft and far away. The ache in your back teeth dulls, just a little. <i>(The humming should hit you less hard now.)</i>', 'good'); } } });
 W.thing({ id: 'lull_tess', name: 'Tess\'s dead Lull', aliases: ['lull', 'dead lull', 'wire', 'conduit'], loc: 'h2_tess', clue: 'c_lull',
-  desc: 'A Lull unit, dark. Its conduit has been snipped clean through with scissors, wires splayed like a cut flower stem. Standing near it, you feel… lighter. Clearer. The only quiet bedroom on the street.' });
+  desc: 'A Lull unit, dark. Its conduit has been snipped clean through with scissors, wires splayed like a cut flower stem. Standing near it, you feel… lighter. Clearer. Whatever the Lull in the next room is doing to you, this one has stopped.' });
 
 W.room({ id: 'h2_master', name: 'Okafor House — Parents\' Bedroom', house: 'h2',
   desc: 'A big bed, covers neatly turned back as if someone made it after getting up. A <b>Lull</b> on each nightstand, both pulsing blue in perfect sync. By the bed, two pairs of <b>slippers</b>. The <b>window</b> looks south down Spiers Rd toward the cul-de-sac.',

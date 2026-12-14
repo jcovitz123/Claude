@@ -17,12 +17,30 @@ const Panels = {
   inv() {
     const items = G.inv();
     $('#tab-inv').innerHTML = '<h3>Carrying</h3>' + (items.length ? '' : '<p class="empty">Nothing but lint.</p>');
-    items.forEach(id => {
-      const t = W.things[id], d = document.createElement('div'); d.className = 'inv-item';
-      const tag = t.food ? (t.food.drink ? 'drink' : 'food') : t.read ? 'document' : t.tag || '';
-      d.innerHTML = `<span>${t.name}</span><span class="meta">${tag}</span>`;
-      d.onclick = () => UI.verbMenu(id, true);
-      $('#tab-inv').appendChild(d);
+    const order = ['Keys', 'Tools & light', 'Food', 'Drinks', 'Medical', 'Documents', 'Companions', 'Other'];
+    const kind = t => {
+      const tag = t.tag || '';
+      if (tag === 'companion') return 'Companions';
+      if (tag === 'medical') return 'Medical';
+      if (t.food) return t.food.drink ? 'Drinks' : 'Food';
+      if (t.read) return 'Documents';
+      if (tag === 'key' || /\bkeys?\b|keycard|key card|collar/i.test(t.name)) return 'Keys';
+      if (/tool|heavy|light|power/.test(tag)) return 'Tools & light';
+      return 'Other';
+    };
+    const groups = {};
+    items.sort((a, b) => (S.things[a].takenAt || 0) - (S.things[b].takenAt || 0))
+      .forEach(id => (groups[kind(W.things[id])] = groups[kind(W.things[id])] || []).push(id));
+    order.filter(g => groups[g]).forEach(g => {
+      const lab = document.createElement('div'); lab.className = 'inv-group'; lab.textContent = g;
+      $('#tab-inv').appendChild(lab);
+      groups[g].forEach(id => {
+        const t = W.things[id], d = document.createElement('div'); d.className = 'inv-item';
+        const tag = t.food ? (t.food.drink ? 'drink' : 'food') : t.read ? 'document' : t.tag || '';
+        d.innerHTML = `<span>${t.name}</span><span class="meta">${tag}</span>`;
+        d.onclick = () => UI.verbMenu(id, true);
+        $('#tab-inv').appendChild(d);
+      });
     });
   },
   map() {

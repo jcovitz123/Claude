@@ -7,7 +7,7 @@ W.house({ id: 'h4', num: 4, family: 'Delgado', street: 'st_3', done: G => G.flag
 W.room({ id: 'yard4', name: 'Delgado Backyard', outdoor: true, house: 'h4',
   desc: 'A kid-trampled lawn, a swing set, a plastic slide. A red <b>doghouse</b> with BISCUIT painted over the door, and a dog <b>bowl</b> beside it. The <b>back door</b> has a flap-style pet door in it. A gate leads out to the back fence path.',
   night: 'The swings move a little, though there\'s no wind.',
-  exits: { out: { to: 'backpath', label: 'Back fence path', aliases: ['path', 'gate', 'back path'] },
+  exits: { out: { to: 'backpath', label: 'Back fence path', aliases: ['path', 'back path', 'back fence'] }, street: { to: 'st_3', label: 'Side gate to Spiers Rd', aliases: ['street', 'front', 'side gate', 'road', 'spiers rd'] },
     in: { to: 'h4_kitchen', label: 'Back door into the kitchen', aliases: ['back door', 'kitchen', 'door', 'house'], cond: G => !G.ts('backdoor4').locked, locked: 'The back door is locked.' } } });
 W.thing({ id: 'doghouse', name: 'the doghouse', aliases: ['doghouse', 'dog house', 'kennel'], loc: 'yard4', container: true, short: 'doghouse', searchTime: 3,
   desc: 'A little red doghouse with shingles, a lot of love and a lot of chew marks. Empty. Biscuit is gone too.',
@@ -126,7 +126,7 @@ W.house({ id: 'h6', num: 6, family: 'Pell', street: 'st_5', done: G => G.hasClue
 W.room({ id: 'yard6', name: 'Pell Backyard', outdoor: true, house: 'h6',
   desc: 'An overgrown English garden gone wild: roses, foxgloves, a birdbath full of leaves. A wooden <b>trellis</b> thick with climbing roses runs up the back wall to a second-floor <b>window</b>, the only window in the house without foil, standing open a few inches. The <b>back window</b> of the kitchen is foiled over. A gate leads to the back path.',
   night: 'The foiled kitchen window glints. The open window upstairs is a black slot.',
-  exits: { out: { to: 'backpath', label: 'Back fence path', aliases: ['path', 'gate', 'back path'] },
+  exits: { out: { to: 'backpath', label: 'Back fence path', aliases: ['path', 'back path', 'back fence'] }, street: { to: 'st_5', label: 'Side gate to Spiers Rd', aliases: ['street', 'front', 'side gate', 'road', 'spiers rd'] },
     up: { to: 'h6_up', label: 'Climb the trellis', aliases: ['trellis', 'climb', 'upstairs window', 'open window'], cond: G => G.flag('climbed6'), locked: 'You\'d have to climb the trellis to reach that window.' },
     in: { to: 'h6_down', label: 'Through the broken kitchen window', aliases: ['broken window', 'kitchen window'], hidden: G => !G.flag('win_6') } } });
 W.thing({ id: 'trellis', name: 'the rose trellis', aliases: ['trellis', 'roses', 'rose trellis', 'wall'], loc: 'yard6', verbs: ['climb'],

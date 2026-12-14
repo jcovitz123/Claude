@@ -32,6 +32,14 @@ const STOP = new Set(['the', 'a', 'an', 'some', 'my', 'at', 'to', 'of', 'that', 
 function norm(s) { return s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9#\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
 function words(s) { return norm(s).split(' ').filter(w => w && !STOP.has(w)); }
 
+function near(a, b) { // small typo tolerance: edit distance 1 (2 for long words)
+  if (a === b) return true; if (a.length < 4 || b.length < 4) return false;
+  const max = Math.min(a.length, b.length) >= 7 ? 2 : 1; if (Math.abs(a.length - b.length) > max) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const cur = [i]; for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[b.length] <= max;
+}
+
 function matchThing(phrase, pool, prefer) {
   const pw = words(phrase).join(' '); if (!pw) return null;
   if (pw === 'it' && P.last && pool.includes(P.last)) return P.last;
@@ -44,6 +52,7 @@ function matchThing(phrase, pool, prefer) {
       if (pw === aw) score = 100 + aw.length;
       else if ((' ' + pw + ' ').includes(' ' + aw + ' ')) score = 50 + aw.length;
       else if ((' ' + aw + ' ').includes(' ' + pw + ' ')) score = 20 + pw.length;
+      else { const pws = pw.split(' '), aws = aw.split(' '); if (aws.every(x => pws.some(y => near(x, y)))) score = 10 + aw.length; }
       if (score) score += G.has(id) ? (S.things[id].takenAt || 0) / 1e7 : 0.5;
       if (score > bestScore) { bestScore = score; best = id; }
     }
@@ -52,16 +61,24 @@ function matchThing(phrase, pool, prefer) {
 }
 
 function matchExit(phrase) {
-  const r = G.room(); const pw = words(phrase).join(' ');
-  if (!pw) return null;
-  const want = DIRS[pw] || pw;
+  const r = G.room(); const pw = words(phrase).filter(w => !['go', 'to', 'walk', 'head', 'around', 'round', 'the', 'house', 'houses', 'into', 'toward', 'towards'].includes(w) || DIRS[w]).join(' ');
+  const raw = words(phrase).join(' ');
+  if (!pw && !raw) return null;
+  const want = DIRS[pw] || pw || raw;
+  let best = null, bestScore = 0;
   for (const k in r.exits) {
     const ex = typeof r.exits[k] === 'string' ? { to: r.exits[k] } : r.exits[k];
     if (ex.hidden && ex.hidden(G)) continue;
-    const names = [k, ex.label || '', ...(ex.aliases || []), (W.rooms[ex.to] || {}).name || ''].map(n => words(n).join(' '));
-    if (names.some(n => n === want || (n && (' ' + n + ' ').includes(' ' + want + ' ')))) return k;
+    const names = [k, ex.label || '', ...(ex.aliases || []), (W.rooms[ex.to] || {}).name || ''].map(n => words(n).join(' ')).filter(Boolean);
+    for (const n of names) {
+      let sc = 0;
+      if (n === want || n === raw) sc = 100;
+      else if ((' ' + n + ' ').includes(' ' + want + ' ')) sc = 60;
+      else if ((' ' + want + ' ').includes(' ' + n + ' ') || (' ' + raw + ' ').includes(' ' + n + ' ')) sc = 20 + n.length;
+      if (sc > bestScore) { bestScore = sc; best = k; }
+    }
   }
-  return null;
+  return best;
 }
 
 const P = {
@@ -244,8 +261,13 @@ const A = {
     let t = W.things[id], st = S.things[id];
     if (!(t.key && G.has(t.key))) { const alt = G.visible().find(o => S.things[o].locked && W.things[o].key && G.has(W.things[o].key)); if (alt) { id = alt; t = W.things[id]; st = S.things[id]; } }
     if (!st.locked) return G.dim('It isn\'t locked.');
-    if (t.key && G.has(t.key)) { st.locked = false; G.say(t.unlockMsg || 'The key turns. Unlocked.', 'good'); if (t.onUnlock) t.onUnlock(G); return; }
+    if (t.key && G.has(t.key)) { st.locked = false; G.say(t.unlockMsg || 'The key turns. Unlocked.', 'good'); if (t.onUnlock) t.onUnlock(G); A.spent(t.key); return; }
     G.dim(t.lockedMsg || 'You don\'t have anything that fits.');
+  },
+  spent(k) { // discard a key once nothing it opens is still locked
+    if (!G.has(k)) return;
+    if (Object.keys(S.things).some(o => S.things[o].locked && W.things[o].key === k)) return;
+    G.remove(k); G.dim(`You won't need ${W.things[k].name.replace(/^(a|an|some) /i, 'the ')} again, so you leave it behind.`);
   },
   break(id, tid) { G.dim(W.things[id].noBreak || 'You think better of it.'); },
   pry(id, tid) { G.dim(G.has('crowbar') ? 'There\'s nothing to get a grip on.' : 'You\'d need a tool to pry that.'); },

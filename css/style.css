@@ -94,6 +94,8 @@ button:disabled { opacity: .4; cursor: default; }
 .inv-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px;
   border: 1px solid var(--line); border-radius: 6px; margin-bottom: 6px; cursor: pointer; background: var(--panel2); }
 .inv-item:hover { border-color: var(--accent); }
+.inv-group { font-size: .75rem; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; margin: 12px 0 6px; }
+.inv-group:first-of-type { margin-top: 2px; }
 .inv-item .meta { color: var(--dim); font-size: .78rem; }
 .empty { color: var(--dim); font-style: italic; }
 
